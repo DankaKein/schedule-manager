@@ -22,10 +22,11 @@ function validateGroup(name) {
 export default function CreateGroupForm() {
   const onSubmit = async (e) => {
     e.preventDefault();
+
     const formData = new FormData(e.target);
     const groupName = formData.get("name");
 
-    const validation = validateGroupName(groupName);
+    const validation = validateGroup(groupName);
     if (!validation.isValid) {
       ui.showFlashMessage({ type: "error", message: validation.message });
       return;
