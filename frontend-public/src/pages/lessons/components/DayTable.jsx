@@ -1,6 +1,6 @@
-import { calcDate } from '../../../lib/helpers/dateHelpers.js'
+import { calcDate } from '../../../lib/helpers/date.js'
 import styles from './DayTable.module.css'
-import Lesson from './LessonRow.jsx'
+import Lesson from './Lesson.jsx'
 
 export default function LessonsTable({ lessons, startDate }) {
   const weekdays = {
@@ -12,7 +12,6 @@ export default function LessonsTable({ lessons, startDate }) {
     6: 'Суббота',
     7: 'Воскресенье',
   }
-
   const weekdayIndex = lessons[0].weekday
 
   return (
@@ -23,7 +22,7 @@ export default function LessonsTable({ lessons, startDate }) {
       </div>
       <table class={styles.table}>
         <tbody>
-          {lessons.map(lesson => <Lesson {...lesson} />)}
+          {lessons.map(lesson => <Lesson lesson={lesson} />)}
         </tbody>
       </table>
     </div>

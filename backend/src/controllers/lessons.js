@@ -9,7 +9,7 @@ export const getLessonsByScheduleId = async (fastify, scheduleId) => {
     );
 
     const { rows: scheduleInfo } = await client.query(`
-      SELECT id, name, lessons_in_day as "lessonsInDay", weekdays
+      SELECT id, name, lessons_in_day as "lessonsInDay", weekdays, start_date as "startDate"
       FROM schedules
       WHERE id = $1
     `, [scheduleId]);
@@ -106,6 +106,12 @@ export const setLesson = async (fastify, data) => {
       workload.subject_name,
       workload.subject_abbr,
     ]);
+
+    // Обновляем updated_at у расписания
+    await client.query(
+      'UPDATE schedules SET updated_at = CURRENT_TIMESTAMP WHERE id = $1',
+      [data.scheduleId],
+    );
 
     return {
       type: 'success',

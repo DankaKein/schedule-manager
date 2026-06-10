@@ -1,6 +1,9 @@
-import styles from './LessonRow.module.css'
+import { parseUrl } from '../../../lib/helpers/urlHelpers'
+import styles from './Lesson.module.css'
 
-export default function Lesson(lesson) {
+export default function Lesson({lesson}) {
+  const { category } = parseUrl(window.location.href)
+  
   if (lesson.type === 'window') {
     return (
       <tr>
@@ -19,8 +22,8 @@ export default function Lesson(lesson) {
         <div>{lesson.endTime}</div>
       </td>
       <td class={styles.info}>
-        <div class={styles.subject}>{lesson.subject.name}</div>
-        <div class={styles.groups}>{lesson.unionGroups.map(({ group }) => group.name).join(', ')}</div>
+        <div class={styles.subject}>{lesson.subjectName}</div>
+        <div class={styles.groups}>{category === 'groups' ? lesson.teacherName : lesson.groupName}</div>
       </td>
     </tr>
   )
